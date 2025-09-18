@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Propagación del Error — Carbono-14 y Ley de Enfriamiento</title>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bowlby+One+SC&family=Bungee&family=Luckiest+Guy&family=Ultra&display=swap" rel="stylesheet">
+<style>
+    body{font-family: system-ui, -apple-system, Roboto, 'Segoe UI', Arial; max-width:900px;margin:40px auto;padding:0 20px;line-height:1.5;color:#111}
+    header{margin-bottom:24px}
+    h1{font-size:1.6rem;margin:0;}
+    section{background:#ffe4f6;border:1px solid #ff41cf;padding:18px;border-radius:10px;margin-bottom:18px}
+    pre{background:#fff;padding:12px;border-radius:8px;overflow:auto}
+    .results{font-weight:600}
+    footer{font-size:0.9rem;color:#555;margin-top:18px}
+    .archivo-black-regular {
+      font-family: "Archivo Black", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+    }
+    .bungee-regular {
+      font-family: "Bungee", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+    }
+    .bowlby-one-sc-regular {
+      font-family: "Bowlby One SC", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+    }
+    .luckiest-guy-regular {
+      font-family: "Luckiest Guy", cursive;
+      font-weight: 400;
+      font-style: normal;
+    }
+    .ultra-regular {
+      font-family: "Ultra", serif;
+      font-weight: 400;
+      font-style: normal;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p style="font-family: 'Courier New', Courier, monospace;">Univ: Jaquelin Aracely Huanca Mamani
+      <br>C.I.: 9975218
+      <br>Materia: Métodos numéricos
+    </p>
+    <hr size="6" style="background-color:#fff; border: #fff;">
+    <center><h1 class="ultra-regular"clas="archivo-black-regular" class="bungee-regular" class="bowlby-one-sc-regular" class="luckiest-guy-regular">PROPAGACIÓN DEL ERROR</h1></center>
+  </header>
+  <section>
+    <h3 class="ultra-regular"clas="archivo-black-regular" class="bungee-regular" class="bowlby-one-sc-regulars" class="luckiest-guy-regular">Problema 32. Carbono-14</h3>
+    <p>Un arqueólogo encuentra un trozo de madera y desea calcular su antigüedad.
+      Se sabe que la semivida del Carbono-14 es de 5730 años. Al analizar la muestra
+      se encuentra que la fracción de Carbono-14 presente es de 0.7745 respecto a
+      la cantidad original. Determinar la edad aproximada de la muestra aplicando
+      propagación del error.
+    </p>
+    <hr size="6" style="background-color:#fff; border: #fff;">
+    <h3>Solución.-</h3>
+    <p>Modelo: \(f(t)=f(0)e^{kt}\). La semivida conocida: \(T_{1/2}=5730\) años, por lo tanto \(k=\dfrac{\ln(0.5)}{T_{1/2}}\).</p>
+
+    <p>Tenemos que la fracción presente es \(p=0.7745\) (es decir \(f(t)=0.7745\,f(0)\)). Entonces
+    \[ t=\frac{\ln(p)}{k}=\frac{\ln(p)\,T_{1/2}}{\ln(0.5)}. \]</p>
+
+    <p class="results">Resultado numérico (redondeado): \(t\approx 2112\) años.</p>
+
+    <h3>Propagación del error </h3>
+    <ul>
+      <li>Suponemos incertidumbre en la fracción medida: \(p=0.7745\pm 0.001\) (±0.001 absoluto = ±0.1 punto porcentual).</li>
+      <li>Suponemos incertidumbre en la semivida: \(T_{1/2}=5730\pm 30\) años.</li>
+    </ul>
+
+    <p>Derivadas parciales (para propagación):
+    \[ t=\frac{\ln p}{k}=\frac{\ln p\,T_{1/2}}{\ln(0.5)}\]
+    \[ \frac{\partial t}{\partial p}=\frac{T_{1/2}}{\ln(0.5)}\cdot\frac{1}{p},\quad
+       \frac{\partial t}{\partial T_{1/2}}=\frac{\ln p}{\ln(0.5)}. \]
+
+    La incertidumbre combinada:
+    \[ \sigma_t=\sqrt{\left(\frac{\partial t}{\partial p}\sigma_p\right)^2+\left(\frac{\partial t}{\partial T_{1/2}}\sigma_{T}\right)^2 }. \]</p>
+  
+    <p class="results">Con las suposiciones anteriores: \(t=2112\pm 15\) años (aprox.).</p>
+  <h3>Respuesta final.-</h3>
+  <p class="results">La edad de la muestra es aproximadamente <strong>2112 ± 15 años</strong>.</p>
+
+   
+  </section>
+  <section>
+    <h3 class="ultra-regular"clas="archivo-black-regular" class="bungee-regular" class="bowlby-one-sc-regulars" class="luckiest-guy-regular">Problema 36. Ley de enfriamiento de Newton</h3>
+    <p>Un oficial de policía llega a la escena de un crimen a las 9:18 PM y mide la
+      temperatura del cuerpo: 79.5°F. Una hora más tarde, la temperatura es de 78.0°F.
+      Se sabe que la temperatura ambiente es constante de 69.0°F y que la temperatura
+      normal de un cuerpo vivo es 98.6°F. Usando la ley de enfriamiento de Newton,
+      estimar la hora aproximada de la muerte aplicando propagación del error.
+      </p>
+      <hr size="6" style="background-color:#fff; border: #fff;">
+       <h3>Solución.-</h3>
+    <p>Modelo: \(T(t)=T_s+(T_\text{init}-T_s)e^{-kt}\). Aquí \(T_s\) es temperatura ambiente (constante).</p>
+
+    <p>Datos del enunciado:
+    <ul>
+      <li>Temperatura ambiente: \(T_s=69.0^\circ\mathrm{F}\).</li>
+      <li>Temperatura medida al llegar (tiempo \(t=0\)): \(T(0)=79.5^\circ\mathrm{F}\).</li>
+      <li>Temperatura medida 1 h después: \(T(1)=78.0^\circ\mathrm{F}\).</li>
+      <li>Temperatura normal previa a la muerte: \(T_{\text{normal}}=98.6^\circ\mathrm{F}\).</li>
+    </ul>
+    </p>
+
+    <p>Primero determinamos \(k\) usando las dos medidas:
+    \[ \frac{T(1)-T_s}{T(0)-T_s}=e^{-k(1)}\quad\Rightarrow\quad k=-\ln\left(\frac{T(1)-T_s}{T(0)-T_s}\right). \]</p>
+
+    <p>Sea \(t_d\) el tiempo transcurrido desde la muerte hasta la llegada del oficial. Entonces
+    \[ T(0)=T_s+(T_{\text{normal}}-T_s)e^{-k t_d}\quad\Rightarrow\quad
+       t_d=-\frac{\ln\left(\dfrac{T(0)-T_s}{T_{\text{normal}}-T_s}\right)}{k}. \]</p>
+
+    <p class="results">Resultado numérico: \(k\approx 0.15415\,\mathrm{h^{-1}}\) y \(t_d\approx 6.72\) horas. <strong>Hora aproximada de la muerte:</strong> restando 6 h 43 min desde las 9:18 PM da aproximadamente <strong>2:35 PM</strong> del mismo día.</p>
+
+    <h3>Propagación del error </h3>
+    <ul>
+      <li>Incertidumbres asumidas en las medidas: \(T(0)=79.5\pm0.1^\circ\mathrm{F},\; T(1)=78.0\pm0.1^\circ\mathrm{F}\).</li>
+      <li>Incertidumbre en la temperatura ambiente: \(T_s=69.0\pm0.5^\circ\mathrm{F}\).</li>
+      <li>Se considera \(T_{\text{normal}}=98.6^\circ\mathrm{F}\) sin incertidumbre significativa.</li>
+    </ul>
+
+    <p>Calculando la sensibilidad numérica (cambios en \(t_d\) al variar cada entrada por su incertidumbre) y combinando en cuadratura, se obtiene:</p>
+
+    <p class="results">\(t_d\approx 6.72\pm 0.70\) horas, es decir, aproximadamente <strong>6 horas 43 min ± 42 min</strong>.</p>
+  <h3>Respuesta final.-</h3>
+  <p class="results">La hora estimada de la muerte es aproximadamente a las <strong>2:35 PM ± 42 min</strong> del mismo día.</p>
+
+  </section>
+</body>
+</html>
